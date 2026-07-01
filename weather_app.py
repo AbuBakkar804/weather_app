@@ -220,8 +220,13 @@ def geocode_city(query: str, limit: int = 8):
     for item in osm_results:
         address = item.get("address", {})
         name = (
-            address.get("village")
+            address.get("neighbourhood")
+            or address.get("suburb")
+            or address.get("quarter")
+            or address.get("residential")
+            or address.get("village")
             or address.get("town")
+            or address.get("city_district")
             or address.get("city")
             or address.get("municipality")
             or address.get("hamlet")
